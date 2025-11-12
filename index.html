@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Navigation Menu Examples</title>
+  <style>
+    body{font-family:Arial,Helvetica,sans-serif;margin:0;padding:0;background:#f9fafb;color:#111827}
+    /* Horizontal Menu */
+    .horizontal-nav{background:#1f2937;padding:10px 0}
+    .horizontal-nav ul{list-style:none;margin:0;padding:0;display:flex;justify-content:center;gap:20px}
+    .horizontal-nav a{text-decoration:none;color:#f9fafb;font-weight:bold;padding:8px 16px;border-radius:6px}
+    .horizontal-nav a:hover{background:#374151}
+
+    /* Vertical Menu */
+    .vertical-nav{width:200px;background:#1f2937;height:100vh;padding-top:20px}
+    .vertical-nav ul{list-style:none;margin:0;padding:0}
+    .vertical-nav a{display:block;color:#f9fafb;padding:12px 20px;text-decoration:none;font-weight:bold}
+    .vertical-nav a:hover{background:#374151}
+
+    /* Burger Menu */
+    .burger-container{background:#1f2937;color:white;position:relative}
+    .burger{display:none;cursor:pointer;font-size:24px;padding:14px 20px}
+    .burger-menu{display:flex;list-style:none;margin:0;padding:0;flex-direction:column;background:#1f2937;position:absolute;width:100%;top:52px;left:0;display:none}
+    .burger-menu a{color:#f9fafb;text-decoration:none;padding:12px 20px;border-bottom:1px solid #374151}
+    .burger-menu a:hover{background:#374151}
+
+    @media(max-width:700px){
+      .burger{display:block}
+      .burger-menu.show{display:flex}
+    }
+  </style>
+</head>
+<body>
+  <!-- Horizontal Navigation -->
+  <nav class="horizontal-nav">
+    <ul>
+      <li><a href="#">Home</a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Services</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Vertical Navigation -->
+  <nav class="vertical-nav">
+    <ul>
+      <li><a href="#">Dashboard</a></li>
+      <li><a href="#">Profile</a></li>
+      <li><a href="#">Settings</a></li>
+      <li><a href="#">Logout</a></li>
+    </ul>
+  </nav>
+
+  <!-- Burger Menu -->
+  <div class="burger-container">
+    <div class="burger" onclick="toggleMenu()">☰ Menu</div>
+    <ul class="burger-menu" id="burgerMenu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Projects</a></li>
+      <li><a href="#">Portfolio</a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+  </div>
+
+  <script>
+    function toggleMenu(){
+      document.getElementById('burgerMenu').classList.toggle('show');
+    }
+  </script>
+</body>
+</html>
